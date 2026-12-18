@@ -2,10 +2,22 @@
 
 ModernGL + GLSL
 
-[创作要求](PROMPT.md)
+[Creative brief](PROMPT.md)
 
-| 展示页组号 | 基线 | 使用 Nano Skills |
+## Nano Skills results
+
+Both runs used Claude Fable 5.2 (xhigh) on the same creative brief. Figures come from the [showcase comparison](https://nanolize.github.io/nanolize-code2video-page/#neon-city).
+
+| Metric | Baseline | With Nano Skills | Reduction |
+|---|---:|---:|---:|
+| Code size (tokens) | 65,500 | 17,000 | 74% |
+| Session tokens | 14,760,000 | 14,620,000 | 0.95% |
+| Cost (USD) | $28.24 | $23.87 | 15.47% |
+
+## Render locally
+
+| Showcase comparison | Baseline | With Nano Skills |
 |---|---|---|
-| 04 | [渲染脚本](no-skill/render.sh) | [渲染脚本](with-skill/render.sh) |
+| 04 | [Render script](no-skill/render.sh) | [Render script](with-skill/render.sh) |
 
-从所选版本目录运行 `bash render.sh`。渲染所需依赖见创作要求和入口脚本。
+Run `bash render.sh` from the selected version directory. See the creative brief and render script for dependencies.

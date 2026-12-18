@@ -1,6 +1,6 @@
 ﻿包内路径,字节数
 abyssal-bloom/PROMPT.md,2882
-abyssal-bloom/README.md,431
+abyssal-bloom/README.md,1373
 abyssal-bloom/variant-a/no-skill/bloom.py,1436
 abyssal-bloom/variant-a/no-skill/film.py,8801
 abyssal-bloom/variant-a/no-skill/garden.py,4815
@@ -48,7 +48,7 @@ abyssal-bloom/variant-b/with-skill/render.py,4084
 abyssal-bloom/variant-b/with-skill/render.sh,486
 abyssal-bloom/variant-b/with-skill/scene.frag,5823
 alpine-river-flyover/PROMPT.md,926
-alpine-river-flyover/README.md,315
+alpine-river-flyover/README.md,908
 alpine-river-flyover/no-skill/env.sh,380
 alpine-river-flyover/no-skill/finish.sh,1919
 alpine-river-flyover/no-skill/inspect.sh,567
@@ -76,7 +76,7 @@ alpine-river-flyover/with-skill/render.py,8356
 alpine-river-flyover/with-skill/render.sh,1128
 alpine-river-flyover/with-skill/scene.frag,15030
 black-hole-horizon/PROMPT.md,1292
-black-hole-horizon/README.md,330
+black-hole-horizon/README.md,817
 black-hole-horizon/no-skill/capture.cjs,3521
 black-hole-horizon/no-skill/check.py,2027
 black-hole-horizon/no-skill/film.js,4185
@@ -91,7 +91,7 @@ black-hole-horizon/with-skill/capture.cjs,3971
 black-hole-horizon/with-skill/render.sh,281
 black-hole-horizon/with-skill/scene.js,15392
 celestial-brass-orrery/PROMPT.md,3164
-celestial-brass-orrery/README.md,322
+celestial-brass-orrery/README.md,823
 celestial-brass-orrery/no-skill/music.h,4610
 celestial-brass-orrery/no-skill/orrery.cpp,25599
 celestial-brass-orrery/no-skill/render.sh,585
@@ -99,7 +99,7 @@ celestial-brass-orrery/no-skill/titles.h,1978
 celestial-brass-orrery/with-skill/render.cpp,19845
 celestial-brass-orrery/with-skill/render.sh,427
 clockwork/PROMPT.md,1605
-clockwork/README.md,304
+clockwork/README.md,770
 clockwork/no-skill/prev.sh,335
 clockwork/no-skill/render.sh,3077
 clockwork/no-skill/requirements.txt,112
@@ -122,7 +122,7 @@ clockwork/with-skill/render.py,19931
 clockwork/with-skill/render.sh,761
 clockwork/with-skill/scene.glsl,7569
 clockwork-ocean/PROMPT.md,1277
-clockwork-ocean/README.md,327
+clockwork-ocean/README.md,816
 clockwork-ocean/no-skill/check.py,1916
 clockwork-ocean/no-skill/film.js,29771
 clockwork-ocean/no-skill/light.js,21322
@@ -134,7 +134,7 @@ clockwork-ocean/with-skill/capture.cjs,3971
 clockwork-ocean/with-skill/render.sh,304
 clockwork-ocean/with-skill/scene.js,32069
 concorde-chasing-the-sun/PROMPT.md,95351
-concorde-chasing-the-sun/README.md,318
+concorde-chasing-the-sun/README.md,795
 concorde-chasing-the-sun/no-skill/aircraft.py,14313
 concorde-chasing-the-sun/no-skill/benchmark.sh,557
 concorde-chasing-the-sun/no-skill/build_scene.py,385
@@ -167,7 +167,7 @@ concorde-chasing-the-sun/with-skill/render.sh,3112
 concorde-chasing-the-sun/with-skill/scene.py,44051
 concorde-chasing-the-sun/with-skill/timing.py,1204
 cyber-harbor-bridge/PROMPT.md,3053
-cyber-harbor-bridge/README.md,438
+cyber-harbor-bridge/README.md,1389
 cyber-harbor-bridge/variant-a/no-skill/optics.cpp,8282
 cyber-harbor-bridge/variant-a/no-skill/render.cjs,3167
 cyber-harbor-bridge/variant-a/no-skill/render.sh,954
@@ -191,7 +191,7 @@ cyber-harbor-bridge/variant-b/with-skill/capture.cjs,4039
 cyber-harbor-bridge/variant-b/with-skill/render.sh,429
 cyber-harbor-bridge/variant-b/with-skill/scene.js,8117
 dyson-sphere/PROMPT.md,1322
-dyson-sphere/README.md,324
+dyson-sphere/README.md,807
 dyson-sphere/no-skill/alloy.js,7330
 dyson-sphere/no-skill/film.cjs,3654
 dyson-sphere/no-skill/flux.js,3222
@@ -208,7 +208,7 @@ dyson-sphere/with-skill/capture.cjs,3971
 dyson-sphere/with-skill/render.sh,288
 dyson-sphere/with-skill/scene.js,22502
 frozen-colossus/PROMPT.md,1304
-frozen-colossus/README.md,327
+frozen-colossus/README.md,816
 frozen-colossus/no-skill/build.js,23751
 frozen-colossus/no-skill/fields.py,1237
 frozen-colossus/no-skill/movie.js,6483
@@ -222,7 +222,7 @@ frozen-colossus/with-skill/capture.cjs,3971
 frozen-colossus/with-skill/render.sh,296
 frozen-colossus/with-skill/scene.js,28396
 glass-and-gravity/PROMPT.md,2851
-glass-and-gravity/README.md,315
+glass-and-gravity/README.md,811
 glass-and-gravity/no-skill/eclipse.hpp,6976
 glass-and-gravity/no-skill/film.cpp,5057
 glass-and-gravity/no-skill/gallery.hpp,7392
@@ -234,7 +234,7 @@ glass-and-gravity/no-skill/vault.hpp,5756
 glass-and-gravity/with-skill/render.cpp,18016
 glass-and-gravity/with-skill/render.sh,416
 golden-pendulum-hall/PROMPT.md,3236
-golden-pendulum-hall/README.md,316
+golden-pendulum-hall/README.md,815
 golden-pendulum-hall/no-skill/direct.cjs,3982
 golden-pendulum-hall/no-skill/finish.cpp,6587
 golden-pendulum-hall/no-skill/hall.js,19790
@@ -245,7 +245,7 @@ golden-pendulum-hall/with-skill/capture.cjs,3823
 golden-pendulum-hall/with-skill/render.sh,314
 golden-pendulum-hall/with-skill/scene.js,12264
 lantern-pavilion/PROMPT.md,2588
-lantern-pavilion/README.md,314
+lantern-pavilion/README.md,809
 lantern-pavilion/no-skill/env.sh,50
 lantern-pavilion/no-skill/finish.py,3654
 lantern-pavilion/no-skill/pavilion.py,20425
@@ -257,7 +257,7 @@ lantern-pavilion/with-skill/audio.py,2192
 lantern-pavilion/with-skill/render.sh,711
 lantern-pavilion/with-skill/scene.py,13732
 lighthouse-storm/PROMPT.md,1556
-lighthouse-storm/README.md,311
+lighthouse-storm/README.md,783
 lighthouse-storm/no-skill/anim.sh,313
 lighthouse-storm/no-skill/render.sh,2927
 lighthouse-storm/no-skill/run.sh,75
@@ -274,7 +274,7 @@ lighthouse-storm/with-skill/render.py,16391
 lighthouse-storm/with-skill/render.sh,806
 lighthouse-storm/with-skill/scene.frag,14455
 mech-arena/PROMPT.md,1826
-mech-arena/README.md,305
+mech-arena/README.md,773
 mech-arena/no-skill/render.sh,2185
 mech-arena/no-skill/src/arena.py,8662
 mech-arena/no-skill/src/audio.py,74708
@@ -295,7 +295,7 @@ mech-arena/with-skill/render.py,33488
 mech-arena/with-skill/render.sh,805
 mech-arena/with-skill/scene.glsl,10769
 neon-city/PROMPT.md,1578
-neon-city/README.md,304
+neon-city/README.md,768
 neon-city/no-skill/render.sh,4032
 neon-city/no-skill/requirements.txt,76
 neon-city/no-skill/run_gpu.sh,102
@@ -313,7 +313,7 @@ neon-city/with-skill/render.py,9424
 neon-city/with-skill/render.sh,840
 neon-city/with-skill/scene.frag,20443
 quantum-bloom/PROMPT.md,1313
-quantum-bloom/README.md,325
+quantum-bloom/README.md,812
 quantum-bloom/no-skill/driver.cjs,4247
 quantum-bloom/no-skill/movie.js,48095
 quantum-bloom/no-skill/render.sh,820
@@ -324,7 +324,7 @@ quantum-bloom/with-skill/capture.cjs,3971
 quantum-bloom/with-skill/render.sh,288
 quantum-bloom/with-skill/scene.js,25445
 samurai-storm/PROMPT.md,1277
-samurai-storm/README.md,325
+samurai-storm/README.md,811
 samurai-storm/no-skill/film.js,44314
 samurai-storm/no-skill/render.js,3204
 samurai-storm/no-skill/render.sh,458
@@ -335,7 +335,7 @@ samurai-storm/with-skill/capture.cjs,3971
 samurai-storm/with-skill/render.sh,423
 samurai-storm/with-skill/scene.js,29972
 slow-light-in-a-rainy-alley/PROMPT.md,9813
-slow-light-in-a-rainy-alley/README.md,321
+slow-light-in-a-rainy-alley/README.md,799
 slow-light-in-a-rainy-alley/no-skill/contact.py,252
 slow-light-in-a-rainy-alley/no-skill/end.glsl,1427
 slow-light-in-a-rainy-alley/no-skill/film.mjs,7049
@@ -355,7 +355,7 @@ slow-light-in-a-rainy-alley/with-skill/capture.cjs,4410
 slow-light-in-a-rainy-alley/with-skill/render.sh,440
 slow-light-in-a-rainy-alley/with-skill/scene.js,32728
 three-horizons/PROMPT.md,2639
-three-horizons/README.md,309
+three-horizons/README.md,801
 three-horizons/no-skill/film.py,4466
 three-horizons/no-skill/glsl/alpine.glsl,3346
 three-horizons/no-skill/glsl/canyon.glsl,5527
@@ -372,7 +372,7 @@ three-horizons/with-skill/render.py,7009
 three-horizons/with-skill/render.sh,471
 three-horizons/with-skill/scene.frag,13689
 wandering-earth-elevator/PROMPT.md,78820
-wandering-earth-elevator/README.md,318
+wandering-earth-elevator/README.md,796
 wandering-earth-elevator/no-skill/benchmark.sh,339
 wandering-earth-elevator/no-skill/build_scene.py,1660
 wandering-earth-elevator/no-skill/check.sh,456

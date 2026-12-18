@@ -1,11 +1,23 @@
 # Samurai Storm
 
-1920 × 1080 · 60 fps · 24 秒
+1920 × 1080 · 60 fps · 24 s
 
-[创作要求](PROMPT.md)
+[Creative brief](PROMPT.md)
 
-| 展示页组号 | 基线 | 使用 Nano Skills |
+## Nano Skills results
+
+Both runs used GPT-6.3 Astra (xhigh) on the same creative brief. Figures come from the [showcase comparison](https://nanolize.github.io/nanolize-code2video-page/#samurai-storm).
+
+| Metric | Baseline | With Nano Skills | Reduction |
+|---|---:|---:|---:|
+| Code size (tokens) | 25,109 | 17,420 | 30.62% |
+| Session tokens | 3,675,476 | 1,565,655 | 57.4% |
+| Cost (USD) | $3.58 (estimated) | $2.37 (estimated) | 33.62% |
+
+## Render locally
+
+| Showcase comparison | Baseline | With Nano Skills |
 |---|---|---|
-| 05 | [渲染脚本](no-skill/render.sh) | [渲染脚本](with-skill/render.sh) |
+| 05 | [Render script](no-skill/render.sh) | [Render script](with-skill/render.sh) |
 
-从所选版本目录运行 `bash render.sh`。渲染所需依赖见创作要求和入口脚本。
+Run `bash render.sh` from the selected version directory. See the creative brief and render script for dependencies.

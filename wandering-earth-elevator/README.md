@@ -2,10 +2,22 @@
 
 Blender Cycles
 
-[创作要求](PROMPT.md)
+[Creative brief](PROMPT.md)
 
-| 展示页组号 | 基线 | 使用 Nano Skills |
+## Nano Skills results
+
+Both runs used GPT-6.3 Astra (xhigh) on the same creative brief. Figures come from the [showcase comparison](https://nanolize.github.io/nanolize-code2video-page/#wandering-earth-elevator).
+
+| Metric | Baseline | With Nano Skills | Reduction |
+|---|---:|---:|---:|
+| Code size (tokens) | 52,823 | 22,440 | 57.52% |
+| Session tokens | 21,955,009 | 4,656,954 | 78.79% |
+| Cost (USD) | $12.21 | $3.74 | 69.32% |
+
+## Render locally
+
+| Showcase comparison | Baseline | With Nano Skills |
 |---|---|---|
-| 01 | [渲染脚本](no-skill/render.sh) | [渲染脚本](with-skill/render.sh) |
+| 01 | [Render script](no-skill/render.sh) | [Render script](with-skill/render.sh) |
 
-从所选版本目录运行 `bash render.sh`。渲染所需依赖见创作要求和入口脚本。
+Run `bash render.sh` from the selected version directory. See the creative brief and render script for dependencies.

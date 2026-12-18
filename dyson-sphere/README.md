@@ -1,11 +1,23 @@
 # Dyson Sphere
 
-1920 × 1080 · 60 fps · 24 秒
+1920 × 1080 · 60 fps · 24 s
 
-[创作要求](PROMPT.md)
+[Creative brief](PROMPT.md)
 
-| 展示页组号 | 基线 | 使用 Nano Skills |
+## Nano Skills results
+
+Both runs used GPT-6.3 Astra (xhigh) on the same creative brief. Figures come from the [showcase comparison](https://nanolize.github.io/nanolize-code2video-page/#dyson-sphere).
+
+| Metric | Baseline | With Nano Skills | Reduction |
+|---|---:|---:|---:|
+| Code size (tokens) | 20,788 | 12,847 | 38.2% |
+| Session tokens | 4,601,639 | 912,944 | 80.16% |
+| Cost (USD) | $3.90 (estimated) | $1.59 (estimated) | 59.22% |
+
+## Render locally
+
+| Showcase comparison | Baseline | With Nano Skills |
 |---|---|---|
-| 09 | [渲染脚本](no-skill/render.sh) | [渲染脚本](with-skill/render.sh) |
+| 09 | [Render script](no-skill/render.sh) | [Render script](with-skill/render.sh) |
 
-从所选版本目录运行 `bash render.sh`。渲染所需依赖见创作要求和入口脚本。
+Run `bash render.sh` from the selected version directory. See the creative brief and render script for dependencies.

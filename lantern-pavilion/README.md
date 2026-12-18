@@ -2,10 +2,22 @@
 
 Blender 4.3 Cycles
 
-[创作要求](PROMPT.md)
+[Creative brief](PROMPT.md)
 
-| 展示页组号 | 基线 | 使用 Nano Skills |
+## Nano Skills results
+
+Both runs used GPT-6.3 Astra (xhigh) on the same creative brief. Figures come from the [showcase comparison](https://nanolize.github.io/nanolize-code2video-page/#lantern-pavilion-astra).
+
+| Metric | Baseline | With Nano Skills | Reduction |
+|---|---:|---:|---:|
+| Code size (tokens) | 11,224 | 6,509 | 42.01% |
+| Session tokens | 2,671,565 | 552,689 | 79.31% |
+| Cost (USD) | $2.87 (estimated) | $0.90 (estimated) | 68.56% |
+
+## Render locally
+
+| Showcase comparison | Baseline | With Nano Skills |
 |---|---|---|
-| 15 | [渲染脚本](no-skill/render.sh) | [渲染脚本](with-skill/render.sh) |
+| 15 | [Render script](no-skill/render.sh) | [Render script](with-skill/render.sh) |
 
-从所选版本目录运行 `bash render.sh`。渲染所需依赖见创作要求和入口脚本。
+Run `bash render.sh` from the selected version directory. See the creative brief and render script for dependencies.

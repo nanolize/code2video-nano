@@ -2,10 +2,24 @@
 
 ModernGL + GLSL
 
-[创作要求](PROMPT.md)
+[Creative brief](PROMPT.md)
 
-| 展示页组号 | 基线 | 使用 Nano Skills |
+## Nano Skills results
+
+Both runs used GPT-6.3 Astra (xhigh) on the same creative brief. Figures come from the [showcase comparison](https://nanolize.github.io/nanolize-code2video-page/#alpine-river-flyover).
+
+| Metric | Baseline | With Nano Skills | Reduction |
+|---|---:|---:|---:|
+| Code size (tokens) | 85,700 | 9,979 | 88.4% |
+| Session tokens | 37,660,000 | 9,820,000 | 73.92% |
+| Cost (USD) | $20.87 (estimated) | $6.53 (estimated) | 68.71% |
+
+This brief was used to develop Nano Skills, so the reductions may be larger than on new briefs.
+
+## Render locally
+
+| Showcase comparison | Baseline | With Nano Skills |
 |---|---|---|
-| 02 | [渲染脚本](no-skill/render.sh) | [渲染脚本](with-skill/render.sh) |
+| 02 | [Render script](no-skill/render.sh) | [Render script](with-skill/render.sh) |
 
-从所选版本目录运行 `bash render.sh`。渲染所需依赖见创作要求和入口脚本。
+Run `bash render.sh` from the selected version directory. See the creative brief and render script for dependencies.

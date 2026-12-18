@@ -2,10 +2,22 @@
 
 Pure C++17 Raytracer
 
-[创作要求](PROMPT.md)
+[Creative brief](PROMPT.md)
 
-| 展示页组号 | 基线 | 使用 Nano Skills |
+## Nano Skills results
+
+Both runs used GPT-6.3 Astra (xhigh) on the same creative brief. Figures come from the [showcase comparison](https://nanolize.github.io/nanolize-code2video-page/#celestial-brass-orrery-astra).
+
+| Metric | Baseline | With Nano Skills | Reduction |
+|---|---:|---:|---:|
+| Code size (tokens) | 14,118 | 9,046 | 35.93% |
+| Session tokens | 1,805,232 | 440,734 | 75.59% |
+| Cost (USD) | $1.97 (estimated) | $0.99 (estimated) | 50.09% |
+
+## Render locally
+
+| Showcase comparison | Baseline | With Nano Skills |
 |---|---|---|
-| 08 | [渲染脚本](no-skill/render.sh) | [渲染脚本](with-skill/render.sh) |
+| 08 | [Render script](no-skill/render.sh) | [Render script](with-skill/render.sh) |
 
-从所选版本目录运行 `bash render.sh`。渲染所需依赖见创作要求和入口脚本。
+Run `bash render.sh` from the selected version directory. See the creative brief and render script for dependencies.

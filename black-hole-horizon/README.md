@@ -1,11 +1,23 @@
 # Black Hole Horizon
 
-1920 × 1080 · 60 fps · 24 秒
+1920 × 1080 · 60 fps · 24 s
 
-[创作要求](PROMPT.md)
+[Creative brief](PROMPT.md)
 
-| 展示页组号 | 基线 | 使用 Nano Skills |
+## Nano Skills results
+
+Both runs used GPT-6.3 Astra (xhigh) on the same creative brief. Figures come from the [showcase comparison](https://nanolize.github.io/nanolize-code2video-page/#black-hole-horizon).
+
+| Metric | Baseline | With Nano Skills | Reduction |
+|---|---:|---:|---:|
+| Code size (tokens) | 14,424 | 9,390 | 34.9% |
+| Session tokens | 3,718,834 | 494,561 | 86.7% |
+| Cost (USD) | $3.31 (estimated) | $1.21 (estimated) | 63.59% |
+
+## Render locally
+
+| Showcase comparison | Baseline | With Nano Skills |
 |---|---|---|
-| 10 | [渲染脚本](no-skill/render.sh) | [渲染脚本](with-skill/render.sh) |
+| 10 | [Render script](no-skill/render.sh) | [Render script](with-skill/render.sh) |
 
-从所选版本目录运行 `bash render.sh`。渲染所需依赖见创作要求和入口脚本。
+Run `bash render.sh` from the selected version directory. See the creative brief and render script for dependencies.

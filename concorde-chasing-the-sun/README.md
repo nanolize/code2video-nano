@@ -2,10 +2,22 @@
 
 Blender Cycles
 
-[创作要求](PROMPT.md)
+[Creative brief](PROMPT.md)
 
-| 展示页组号 | 基线 | 使用 Nano Skills |
+## Nano Skills results
+
+Both runs used GPT-6.3 Astra (xhigh) on the same creative brief. Figures come from the [showcase comparison](https://nanolize.github.io/nanolize-code2video-page/#concorde-chasing-the-sun).
+
+| Metric | Baseline | With Nano Skills | Reduction |
+|---|---:|---:|---:|
+| Code size (tokens) | 37,048 | 23,479 | 36.63% |
+| Session tokens | 41,531,793 | 6,809,355 | 83.6% |
+| Cost (USD) | $21.89 | $5.20 | 76.25% |
+
+## Render locally
+
+| Showcase comparison | Baseline | With Nano Skills |
 |---|---|---|
-| 20 | [渲染脚本](no-skill/render.sh) | [渲染脚本](with-skill/render.sh) |
+| 20 | [Render script](no-skill/render.sh) | [Render script](with-skill/render.sh) |
 
-从所选版本目录运行 `bash render.sh`。渲染所需依赖见创作要求和入口脚本。
+Run `bash render.sh` from the selected version directory. See the creative brief and render script for dependencies.
