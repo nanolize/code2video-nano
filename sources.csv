@@ -1,0 +1,47 @@
+﻿组号,作品,渲染方式,版本,入口脚本,主要场景,创作要求,源文件数
+1,Wandering Earth Elevator,Blender Cycles,no-skill,wandering-earth-elevator/no-skill/render.sh,wandering-earth-elevator/no-skill/build_scene.py,wandering-earth-elevator/PROMPT.md,26
+1,Wandering Earth Elevator,Blender Cycles,with-skill,wandering-earth-elevator/with-skill/render.sh,wandering-earth-elevator/with-skill/scene.py,wandering-earth-elevator/PROMPT.md,3
+2,Alpine River Flyover,ModernGL + GLSL,no-skill,alpine-river-flyover/no-skill/render.sh,alpine-river-flyover/no-skill/src/film.py,alpine-river-flyover/PROMPT.md,23
+2,Alpine River Flyover,ModernGL + GLSL,with-skill,alpine-river-flyover/with-skill/render.sh,alpine-river-flyover/with-skill/render.py,alpine-river-flyover/PROMPT.md,3
+3,Slow Light in a Rainy Alley,Three.js WebGL,no-skill,slow-light-in-a-rainy-alley/no-skill/render.sh,slow-light-in-a-rainy-alley/no-skill/film.mjs,slow-light-in-a-rainy-alley/PROMPT.md,14
+3,Slow Light in a Rainy Alley,Three.js WebGL,with-skill,slow-light-in-a-rainy-alley/with-skill/render.sh,slow-light-in-a-rainy-alley/with-skill/scene.js,slow-light-in-a-rainy-alley/PROMPT.md,4
+4,Neon City,ModernGL + GLSL,no-skill,neon-city/no-skill/render.sh,neon-city/no-skill/src/render.py,neon-city/PROMPT.md,12
+4,Neon City,ModernGL + GLSL,with-skill,neon-city/with-skill/render.sh,neon-city/with-skill/render.py,neon-city/PROMPT.md,4
+5,Samurai Storm,Three.js + WebGL,no-skill,samurai-storm/no-skill/render.sh,samurai-storm/no-skill/film.js,samurai-storm/PROMPT.md,5
+5,Samurai Storm,Three.js + WebGL,with-skill,samurai-storm/with-skill/render.sh,samurai-storm/with-skill/scene.js,samurai-storm/PROMPT.md,4
+6,Mech Arena,ModernGL + GLSL,no-skill,mech-arena/no-skill/render.sh,mech-arena/no-skill/src/main.py,mech-arena/PROMPT.md,15
+6,Mech Arena,ModernGL + GLSL,with-skill,mech-arena/with-skill/render.sh,mech-arena/with-skill/render.py,mech-arena/PROMPT.md,4
+7,Clockwork,ModernGL + GLSL,no-skill,clockwork/no-skill/render.sh,clockwork/no-skill/src/render.py,clockwork/PROMPT.md,17
+7,Clockwork,ModernGL + GLSL,with-skill,clockwork/with-skill/render.sh,clockwork/with-skill/render.py,clockwork/PROMPT.md,4
+8,Celestial Brass Orrery,Pure C++17 Raytracer,no-skill,celestial-brass-orrery/no-skill/render.sh,celestial-brass-orrery/no-skill/orrery.cpp,celestial-brass-orrery/PROMPT.md,4
+8,Celestial Brass Orrery,Pure C++17 Raytracer,with-skill,celestial-brass-orrery/with-skill/render.sh,celestial-brass-orrery/with-skill/render.cpp,celestial-brass-orrery/PROMPT.md,2
+9,Dyson Sphere,Three.js + WebGL,no-skill,dyson-sphere/no-skill/render.sh,dyson-sphere/no-skill/film.cjs,dyson-sphere/PROMPT.md,11
+9,Dyson Sphere,Three.js + WebGL,with-skill,dyson-sphere/with-skill/render.sh,dyson-sphere/with-skill/scene.js,dyson-sphere/PROMPT.md,4
+10,Black Hole Horizon,Three.js + WebGL,no-skill,black-hole-horizon/no-skill/render.sh,black-hole-horizon/no-skill/film.js,black-hole-horizon/PROMPT.md,9
+10,Black Hole Horizon,Three.js + WebGL,with-skill,black-hole-horizon/with-skill/render.sh,black-hole-horizon/with-skill/scene.js,black-hole-horizon/PROMPT.md,4
+11,Clockwork Ocean,Three.js + WebGL,no-skill,clockwork-ocean/no-skill/render.sh,clockwork-ocean/no-skill/film.js,clockwork-ocean/PROMPT.md,6
+11,Clockwork Ocean,Three.js + WebGL,with-skill,clockwork-ocean/with-skill/render.sh,clockwork-ocean/with-skill/scene.js,clockwork-ocean/PROMPT.md,4
+12,Abyssal Bloom,ModernGL + GLSL,no-skill,abyssal-bloom/variant-a/no-skill/render.sh,abyssal-bloom/variant-a/no-skill/film.py,abyssal-bloom/PROMPT.md,28
+12,Abyssal Bloom,ModernGL + GLSL,with-skill,abyssal-bloom/variant-a/with-skill/render.sh,abyssal-bloom/variant-a/with-skill/render.py,abyssal-bloom/PROMPT.md,3
+13,Abyssal Bloom,ModernGL + GLSL,no-skill,abyssal-bloom/variant-b/no-skill/render.sh,abyssal-bloom/variant-b/no-skill/src/render.py,abyssal-bloom/PROMPT.md,12
+13,Abyssal Bloom,ModernGL + GLSL,with-skill,abyssal-bloom/variant-b/with-skill/render.sh,abyssal-bloom/variant-b/with-skill/render.py,abyssal-bloom/PROMPT.md,3
+14,Golden Pendulum Hall,Three.js + WebGL,no-skill,golden-pendulum-hall/no-skill/render.sh,golden-pendulum-hall/no-skill/hall.js,golden-pendulum-hall/PROMPT.md,5
+14,Golden Pendulum Hall,Three.js + WebGL,with-skill,golden-pendulum-hall/with-skill/render.sh,golden-pendulum-hall/with-skill/scene.js,golden-pendulum-hall/PROMPT.md,4
+15,Lantern Pavilion,Blender 4.3 Cycles,no-skill,lantern-pavilion/no-skill/render.sh,lantern-pavilion/no-skill/pavilion.py,lantern-pavilion/PROMPT.md,7
+15,Lantern Pavilion,Blender 4.3 Cycles,with-skill,lantern-pavilion/with-skill/render.sh,lantern-pavilion/with-skill/scene.py,lantern-pavilion/PROMPT.md,3
+16,Cyber Harbor Bridge,Three.js + WebGL,no-skill,cyber-harbor-bridge/variant-a/no-skill/render.sh,cyber-harbor-bridge/variant-a/no-skill/scene.js,cyber-harbor-bridge/PROMPT.md,6
+16,Cyber Harbor Bridge,Three.js + WebGL,with-skill,cyber-harbor-bridge/variant-a/with-skill/render.sh,cyber-harbor-bridge/variant-a/with-skill/scene.js,cyber-harbor-bridge/PROMPT.md,4
+17,Cyber Harbor Bridge,Three.js + WebGL,no-skill,cyber-harbor-bridge/variant-b/no-skill/render.sh,cyber-harbor-bridge/variant-b/no-skill/web/film.js,cyber-harbor-bridge/PROMPT.md,8
+17,Cyber Harbor Bridge,Three.js + WebGL,with-skill,cyber-harbor-bridge/variant-b/with-skill/render.sh,cyber-harbor-bridge/variant-b/with-skill/scene.js,cyber-harbor-bridge/PROMPT.md,4
+18,Glass & Gravity,Pure C++17 Raytracer,no-skill,glass-and-gravity/no-skill/render.sh,glass-and-gravity/no-skill/film.cpp,glass-and-gravity/PROMPT.md,8
+18,Glass & Gravity,Pure C++17 Raytracer,with-skill,glass-and-gravity/with-skill/render.sh,glass-and-gravity/with-skill/render.cpp,glass-and-gravity/PROMPT.md,2
+19,Three Horizons,ModernGL + GLSL,no-skill,three-horizons/no-skill/render.sh,three-horizons/no-skill/film.py,three-horizons/PROMPT.md,12
+19,Three Horizons,ModernGL + GLSL,with-skill,three-horizons/with-skill/render.sh,three-horizons/with-skill/render.py,three-horizons/PROMPT.md,3
+20,Concorde Chasing the Sun,Blender Cycles,no-skill,concorde-chasing-the-sun/no-skill/render.sh,concorde-chasing-the-sun/no-skill/build_scene.py,concorde-chasing-the-sun/PROMPT.md,27
+20,Concorde Chasing the Sun,Blender Cycles,with-skill,concorde-chasing-the-sun/with-skill/render.sh,concorde-chasing-the-sun/with-skill/scene.py,concorde-chasing-the-sun/PROMPT.md,4
+21,Lighthouse Storm,ModernGL + GLSL,no-skill,lighthouse-storm/no-skill/render.sh,lighthouse-storm/no-skill/src/render.py,lighthouse-storm/PROMPT.md,12
+21,Lighthouse Storm,ModernGL + GLSL,with-skill,lighthouse-storm/with-skill/render.sh,lighthouse-storm/with-skill/render.py,lighthouse-storm/PROMPT.md,3
+22,Quantum Bloom,Three.js + WebGL,no-skill,quantum-bloom/no-skill/render.sh,quantum-bloom/no-skill/movie.js,quantum-bloom/PROMPT.md,5
+22,Quantum Bloom,Three.js + WebGL,with-skill,quantum-bloom/with-skill/render.sh,quantum-bloom/with-skill/scene.js,quantum-bloom/PROMPT.md,4
+23,Frozen Colossus,Three.js + WebGL,no-skill,frozen-colossus/no-skill/render.sh,frozen-colossus/no-skill/movie.js,frozen-colossus/PROMPT.md,8
+23,Frozen Colossus,Three.js + WebGL,with-skill,frozen-colossus/with-skill/render.sh,frozen-colossus/with-skill/scene.js,frozen-colossus/PROMPT.md,4

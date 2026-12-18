@@ -1,0 +1,40 @@
+const http = require('http'), fs = require('fs'), path = require('path');
+const { chromium } = require('playwright-core');
+const ROOT = path.resolve(__dirname, '..'), WEB = path.join(ROOT, 'web'), THREE_DIR = process.env.THREE_DIR;
+(async () => {
+  const server = http.createServer((req, res) => {
+    const url = new URL(req.url, 'http://x');
+    let f = url.pathname === '/' ? path.join(WEB, 'index.html') : url.pathname.startsWith('/three/') ? path.join(THREE_DIR, url.pathname.slice(7)) : path.join(WEB, url.pathname);
+    fs.readFile(f, (e, d) => { if (e) { res.writeHead(404); return res.end(); } res.writeHead(200, { 'Content-Type': f.endsWith('.html') ? 'text/html' : 'text/javascript' }); res.end(d); });
+  });
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  const b = await chromium.launch({ executablePath: process.env.CHROMIUM_EXEC, headless: true, args: ['--no-sandbox', '--disable-dev-shm-usage', '--enable-webgl', '--ignore-gpu-blocklist', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+  const p = await b.newPage({ viewport: { width: 1280, height: 720 } });
+  p.on('console', (m) => { if (m.type() === 'error') console.log('[page]', m.text()); });
+  await p.goto(`http://127.0.0.1:${server.address().port}/?mode=still${process.argv[2] || ''}`);
+  await p.waitForFunction('window.__ready === true');
+  const r = await p.evaluate(() => {
+    const D = window.__dbg, out = {};
+    const kids = D.scene.children.slice();
+    const describe = (o) => (o.isLineSegments ? 'rain' : o.isInstancedMesh ? 'inst' + o.count : o.geometry && o.geometry.isInstancedBufferGeometry ? (o.geometry.attributes.iA ? 'fat' : 'spr') + o.geometry.instanceCount : o === D.water ? 'water' : o.renderOrder === -10 ? 'sky' : 'mesh');
+    const FR = [20, 70, 110, 150, 200, 240, 270];
+    const once = () => { window.__profile = true; window.__prof = {}; for (const f of FR) window.renderFrame(f); window.__profile = false; };
+    const run = (name) => { once(); once(); const o = {}; let tot = 0; for (const k in window.__prof) { o[k] = Math.round(window.__prof[k] / FR.length); tot += o[k]; } o.total = tot; out[name] = JSON.stringify(o); };
+    run('all');
+    const D2 = window.__dbg; const sky = kids.find((k) => k.renderOrder === -10);
+    const others = kids.filter((k) => k !== sky && k !== D2.water && k !== D2.rain);
+    const fat = others.filter((k) => k.geometry && k.geometry.attributes.iA), spr = others.filter((k) => k.geometry && k.geometry.attributes.aCorner);
+    const solid = others.filter((k) => !fat.includes(k) && !spr.includes(k));
+    const only = (name, list, hide) => { for (const k of kids) k.visible = list.includes(k); window.__hide = hide; run(name); for (const k of kids) k.visible = true; window.__hide = {}; };
+    only('only sky', [sky], { water: true, rain: true });
+    only('only water', [], { rain: true });
+    only('only rain', [], { water: true });
+    only('only solid(' + solid.length + ')', solid, { water: true, rain: true });
+    only('only fat(' + fat.length + ')', fat, { water: true, rain: true });
+    only('only sprites(' + spr.length + ')', spr, { water: true, rain: true });
+    only('nothing', [], { water: true, rain: true });
+    return out;
+  });
+  for (const k in r) console.log(k.padEnd(18), r[k]);
+  await b.close(); server.close();
+})();
