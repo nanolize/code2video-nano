@@ -6,7 +6,7 @@ ModernGL + GLSL
 
 ## Nano Skills results
 
-Both runs used GPT-6.3 Astra (xhigh) on the same creative brief. Figures come from the [showcase comparison](https://nanolize.github.io/nanolize-code2video-page/#three-horizons-astra).
+Both versions use the same model and brief. [View the comparison and model settings](https://nanolize.github.io/nanolize-code2video-page/#three-horizons-astra).
 
 | Metric | Baseline | With Nano Skills | Reduction |
 |---|---:|---:|---:|

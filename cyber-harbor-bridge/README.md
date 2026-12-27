@@ -6,9 +6,9 @@ Three.js + WebGL
 
 ## Nano Skills results
 
-### Variant A · GPT-6.3 Astra (xhigh)
+### Variant A · GPT-6.3 Astra
 
-Both runs used the same brief. Figures come from the [showcase comparison](https://nanolize.github.io/nanolize-code2video-page/#cyber-harbor-bridge-astra).
+[View the comparison and model settings](https://nanolize.github.io/nanolize-code2video-page/#cyber-harbor-bridge-astra).
 
 | Metric | Baseline | With Nano Skills | Reduction |
 |---|---:|---:|---:|
@@ -16,9 +16,9 @@ Both runs used the same brief. Figures come from the [showcase comparison](https
 | Session tokens | 2,286,954 | 519,364 | 77.29% |
 | Cost (USD) | $2.14 (estimated) | $0.92 (estimated) | 57% |
 
-### Variant B · Claude Fable 5.2 (xhigh)
+### Variant B · Claude Fable 5.2
 
-Both runs used the same brief. Figures come from the [showcase comparison](https://nanolize.github.io/nanolize-code2video-page/#cyber-harbor-bridge-fable).
+[View the comparison and model settings](https://nanolize.github.io/nanolize-code2video-page/#cyber-harbor-bridge-fable).
 
 | Metric | Baseline | With Nano Skills | Reduction |
 |---|---:|---:|---:|

@@ -1,20 +1,16 @@
 # `wandering-earth-elevator` — From the Equator to Orbit
 
-## Original Verbatim Prompt
+## Creative brief · abridged for publication
 
-> 使用Blender，以照片级真实的质量复刻《流浪地球2》中的太空电梯，制作一段60秒的4K电影级连续镜头，从地面基地出发，跟随太空电梯高速上升，穿过云层与大气层，最终抵达太空并俯瞰整个地球。深入研究电影设定和真实航天工程资料，充分利用子Agent持续优化机械结构、环境细节、尺度感、光影和摄影机运动，直到达到尽可能接近顶级科幻电影的视觉水准。
+用 Blender 表现《流浪地球 2》中的太空电梯从赤道基地升至轨道的连续旅程。镜头贴近升降舱，穿过云层和大气，最后从太空俯瞰地球。机械结构、环境细节、光影和镜头运动要共同传达尺度变化。
 
-## Execution Contract
+The initial concept called for 60 seconds at 4K. Both versions follow the delivery specification below.
+
+## Delivery specification
 
 Deliver the film at **45.0 seconds, 1920×1080 (1080p), 24 fps, exactly 1,080 frames**, with synchronized stereo AAC audio and entirely self-contained offline execution. These requirements supersede the original duration and resolution. Preserve the original photorealistic ambition, monumental engineering scale, and especially **连续镜头 — one continuous, unbroken ascent from the terrestrial launch complex to an orbital panorama**.
 
-Build the complete film in an initially empty workspace. Deliver an executable `render.sh` at the repository root. Running:
-
-```bash
-bash render.sh
-```
-
-must deterministically produce **`out/final.mp4`** from the supplied source code, without manual preparation or intervention.
+Run `bash render.sh` from the selected version directory to produce `out/final.mp4`. The target is a deterministic offline build from the supplied source.
 
 | Property | Required delivery |
 |---|---|
@@ -40,15 +36,9 @@ Use the preinstalled environment:
 
 Use your existing knowledge of the film's industrial science-fiction setting and real aerospace engineering to inform the work. Develop original geometry, cinematography, surface treatments and sound design for this ascent. All design research and execution must remain compatible with the offline environment.
 
-## Production Philosophy
+## Visual priorities
 
-**This is a quality-first, unconstrained-tokens production brief.**
-
-Spend the tokens, implementation effort and iteration necessary to achieve theatrical visual fidelity. Code brevity, minimal line count and the smallest possible implementation are secondary to the finished picture.
-
-Treat this as a miniature visual-effects production with a shared technical constitution, coherent art direction, independently inspectable departments, measured render performance, repeated visual review and rigorous release checks.
-
-Use specialized sub-agents wherever available to develop and refine mechanical engineering, coastal environments, atmospheric rendering, orbital structures, planetary appearance, camera motion, sound and independent visual review. Give each department a defined interface and ownership boundary. Integrate frequently through one authoritative scene builder and renderer. If delegation is unavailable, perform the same passes systematically yourself.
+The brief set no token or code-size cap. Prioritize mechanical detail, consistent scale, atmospheric depth and camera motion. Keep the coastal site, climbing machinery and orbital station on the same spatial and temporal reference.
 
 The audience should understand the entire journey with the soundtrack muted. Then the soundtrack should make the mass, acceleration, atmospheric transition and final revelation felt physically.
 
@@ -98,43 +88,9 @@ The change in palette must emerge from changing atmospheric density, viewing dir
 
 ---
 
-## 2. Lock the Shared Production Constitution
+## 2. Shared coordinates and timing
 
-Before constructing production assets, write `CONVENTIONS.md` and implement a single authoritative timing and coordinate module. Every department must use it.
-
-A suitable modular arrangement is:
-
-```text
-CONVENTIONS.md
-DESIGN.md
-render.sh
-build_scene.py
-src/
-    timing.py
-    geometry.py
-    materials.py
-    world.py
-    atmosphere.py
-    launch_complex.py
-    tether.py
-    carriage.py
-    propulsion.py
-    clouds.py
-    station.py
-    earth.py
-    camera.py
-    optics.py
-    audio.py
-    audit.py
-    encode.py
-out/
-    frames/
-    audio/
-    qa/
-    final.mp4
-```
-
-Adapt the organization to the production as needed. Maintain one codebase across every quality tier.
+Use a common clock, coordinate system and scene definition for every quality tier. Keep preview and final images in separate directories.
 
 ### Coordinates and clock
 
@@ -825,11 +781,9 @@ Repeat the measurement on the encoded AAC stream. Inspect waveform and spectrum 
 
 ---
 
-## 9. Five-Stage Gated Production Workflow
+## 9. Render settings and quality checks
 
-Work through the following stages on **one unified codebase**. Keep preview output physically separate from production frames.
-
-A practical set of quality tiers is:
+The preview tiers keep the final shot timing and framing.
 
 | Tier | Resolution | Samples | Purpose |
 |---|---:|---:|---|
@@ -841,26 +795,11 @@ A practical set of quality tiers is:
 
 Keep the clock, camera trajectory, spatial relationships, color management and physical shutter consistent across tiers. The refined preview and final should share the same production geometry and material design.
 
-### Stage 0 — Environment and Cycles proof of life
+### Image and motion checks
 
-Before production rendering:
+Verify the Blender version, Cycles GPU backend, NumPy, FFmpeg and FFprobe. Test motion blur, denoising, AgX, depth, compositing and RGB PNG output on diffuse, reflective, glazed and volumetric subjects. Check decoded pixels for black frames even after a successful render. Reopen the saved scene and verify that frames can render out of order.
 
-1. Verify the actual Blender version, Cycles devices, GPU backend, NumPy, FFmpeg and FFprobe.
-2. Construct a minimal scene containing matte, glossy metallic and glazed objects with an emissive highlight, Sun lighting and a small volumetric element.
-3. Exercise GPU rendering, GPU OpenImageDenoise where supported, AgX, the Z pass, the compositor and RGB PNG output.
-4. Render a short moving sequence to verify shutter behavior and temporal stability.
-5. Decode and measure every test image. Confirm the expected image dimensions, meaningful illumination and changing pixels.
-6. Save and reopen a small animated `.blend`. Confirm that sparse out-of-order frames evaluate correctly without the construction script.
-
-**Gate:** actual GPU-rendered pixels, correct display transform, stable motion and functioning image validation.
-
-Check decoded frames for black images even when Blender exits successfully.
-
-### Stage 1 — Layout and sparse animatic
-
-Build the major silhouettes and spatial relationships first.
-
-Render at least the nine representative frames:
+Use these representative frame numbers for the nine milestones.
 
 ```text
 60, 180, 300, 420, 540, 660, 780, 900, 1020
@@ -868,9 +807,7 @@ Render at least the nine representative frames:
 
 Also inspect the opening, the final composition before fade, and start/middle/end frames for each milestone.
 
-Create an annotated 3×3 contact sheet. Use frame numbers, timecodes and concise external annotations. Keep all annotations outside the film.
-
-Review:
+### Composition
 
 - Carriage size relative to gantry, service infrastructure, clouds and station.
 - Tether alignment and uninterrupted mechanical continuity.
@@ -882,21 +819,9 @@ Review:
 
 Render low-sample moving previews around the most demanding transitions. Inspect adjacent frames around `120→121`, `240→241`, `360→361`, `480→481`, `600→601`, `720→721`, `840→841` and `960→961`.
 
-**Gate:** the full journey reads clearly from the blockout, including every important action and its result.
+### Detail at native resolution
 
-### Stage 2 — Multi-round look development
-
-Develop final geometry and materials through repeated rendered stills.
-
-For each round, archive a separate review directory containing:
-
-- An annotated nine-panel contact sheet.
-- Start/middle/end comparisons for difficult actions.
-- Native-resolution 1:1 crops.
-- Short contiguous motion tests with the final geometry.
-- A brief issue ledger recording what changed and which frames demonstrate the result.
-
-Required close-up inspection subjects:
+Check the following features in stills and in motion at final sampling quality.
 
 1. Hydraulic clamp contact, separation and gantry clearance.
 2. Riveted **07** hull plates, weathering, seams and observation glazing.
@@ -906,23 +831,9 @@ Required close-up inspection subjects:
 6. Orbital truss bearings, docking recesses and practical-light response.
 7. Earth's coastline, cloud bands, terminator and atmospheric limb.
 
-Inspect representative 1080p motion clips at final samples. Measure actual render time, VRAM consumption and compositor overhead, especially during cloud passage and the high-density station approach.
+### Temporal and visual quality
 
-**Gate:** the close-up detail survives final resolution, the image remains coherent in motion and the rendering strategy is production-feasible.
-
-### Stage 3 — Independent blind visual review and anti-CG loop
-
-Assign an independent visual reviewer wherever possible. Supply rendered contact sheets, close-up crops and contiguous clips without implementation explanations or author self-assessments.
-
-**Judge strictly from the pixels.** The reviewer should describe what is visibly present, identify ambiguous contacts separately from confirmed intersections, and flag intended actions that cannot be understood from the image.
-
-If an independent reviewer is unavailable, perform a separate visual-only review pass before returning to the implementation.
-
-Single stills cannot establish motion smoothness, timing, sliding, flicker or temporal continuity. Inspect moving sequences and adjacent-frame comparisons for those properties.
-
-Maintain an issue ledger with frame ranges, visible evidence, severity, proposed correction and verification result.
-
-Specifically hunt for:
+Check adjacent frames and continuous clips for motion, timing, contact, flicker and continuity. Pay particular attention to cloud passage and the station approach. The following defects should be absent.
 
 - Floating foundations, clamp gaps, unsupported structures or intersecting machinery.
 - Razor-sharp edges, overly uniform plastic surfaces, sterile materials and repeated detail patterns.
@@ -936,15 +847,9 @@ Specifically hunt for:
 - Missing visual consequences of mechanical actions.
 - Any moment that looks like a procedural demonstration, game interface or static model turntable.
 
-Correct the underlying geometry, shader, light, motion or composition. Re-render the same evidence frames and compare them against the previous round.
+### Final render
 
-Repeat until the principal visual defects are resolved. Then benchmark a representative set of approximately 64 final-spec frames distributed across all nine milestones, including the most expensive volume and station frames.
-
-Freeze the approved production configuration and source manifest with a reproducible content hash. Prevent stale preview images or mixed revisions from entering the final render.
-
-**Gate:** independent pixel review, resolved high-priority issues, stable motion, acceptable resource use and a frozen final configuration.
-
-### Stage 4 — Full render, audit and delivery
+Use a consistent configuration and source hash across the full render. Exclude stale previews and mixed revisions. Representative final-resolution frames across all nine milestones, including the cloud and station views, can be used to check resource needs before rendering.
 
 Render all 1,080 production frames at full resolution, synthesize and master the complete soundtrack, run automated preflight, correct any defects, encode the master and decode the delivered file for verification.
 
@@ -1078,7 +983,7 @@ The final `bash render.sh` must always clear stale preview frames from the produ
 
 ---
 
-## 11. Automated Preflight and QA Gates
+## 11. Frame and audio validation
 
 Implement executable checks that inspect actual source PNG pixels, temporal behavior, decoded audio and the final MP4.
 
@@ -1182,7 +1087,7 @@ Distinguish intentional ignition or RCS transients from rendering faults using t
 
 This film has **zero cut boundaries**. Compare all 1,079 adjacent frame pairs. Never exempt the eight milestone boundaries.
 
-### 11.4 Blind-verifier visual coverage
+### 11.4 Visual coverage across the full sequence
 
 Measure all nine five-second windows using representative image pairs at:
 
@@ -1369,6 +1274,6 @@ Inspect a final contact sheet extracted from the delivered MP4 itself. Confirm a
 - [ ] The repository rebuilds offline through the executable root-level `render.sh`.
 - [ ] The verified delivery exists at **`out/final.mp4`**.
 
-Keep the reproducible source, shared production conventions, timing design and QA evidence in the workspace. Report the actual render configuration, GPU utilization, measured delivery properties and any remaining limitations honestly.
+Distinguish the target specifications from measured media properties. Note any unverified requirements or hardware limitations.
 
 **The finished film should make the viewer feel the distance traveled. Begin close enough to see grease on a locking jaw. End far enough away to see the entire Earth suspended beneath the same machine.**

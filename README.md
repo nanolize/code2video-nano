@@ -17,7 +17,11 @@ bash render.sh
 
 Use `with-skill/` to render the Nano Skills version. Make FFmpeg, FFprobe, and Python available on `PATH` as needed. Depending on the renderer, you may also need a GPU with EGL support, Blender, or Node.js and Chromium. Scripts that use `PY`, `BLENDER`, `NODE_PATH`, `THREE_DIR`, or `CHROMIUM_EXEC` accept local tool or package paths through those variables. On a compute cluster, run the script within your own allocation.
 
-The release includes media specifications and creative briefs. Archive provenance, experiment accounts, job identifiers, and session records were removed before publication. The source passed static checks. Full renders were not verified for this release.
+## Comparison scope
+
+The public briefs are edited for readability. Longer briefs condense production instructions and retain creative direction, timing, media specifications and quality criteria. They describe targets. The release passed static source checks, and full renders were not independently verified for this release.
+
+Each pair uses the same model and brief. The [comparison page](https://nanolize.github.io/nanolize-code2video-page/#comparison-method) lists model settings and measurement conventions. The project tables preserve the published code size, session tokens, costs and estimate labels.
 
 ## Projects
 

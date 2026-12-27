@@ -6,7 +6,7 @@ ModernGL + GLSL
 
 ## Nano Skills results
 
-Both runs used Claude Fable 5.2 (xhigh) on the same creative brief. Figures come from the [showcase comparison](https://nanolize.github.io/nanolize-code2video-page/#lighthouse-storm).
+Both versions use the same model and brief. [View the comparison and model settings](https://nanolize.github.io/nanolize-code2video-page/#lighthouse-storm).
 
 | Metric | Baseline | With Nano Skills | Reduction |
 |---|---:|---:|---:|

@@ -1,6 +1,6 @@
 # `concorde-chasing-sun` — 协和逐日
 
-## Creative Request / 创意任务说明
+## Creative brief · 公开精简版
 
 请使用 Blender 4.x Cycles 制作一部名为「协和逐日」的电影级 3D CG 动画宣传片，带有浓厚的 1973 年代感，真实还原 1973 年 6 月 30 日协和 001 号原型机（`F-WTSS`）以 2.05 马赫在 17,000 米平流层追逐日全食本影、创下人类史上最长 74 分钟连续日全食观测纪录的传奇壮举。
 
@@ -8,21 +8,21 @@
 
 视觉上，将 1973 年温暖的柯达彩色胶片质感与极高空冷峻、清澈、深邃的平流层摄影融合在一起。从加那利群岛烈日下微微扭曲的跑道空气、白色机身上的法英原型机涂装、低垂的机鼻与橙蓝色加力尾焰开始，穿过迎面涌来的金色积云，在音障凝结云爆开的瞬间进入高速巡航。随后，月球本影像一片巨大而寂静的海洋，从撒哈拉金色沙丘的尽头涌来，吞没机翼上的最后一缕阳光。平流层的天顶变成幽深的紫靛色，弧形地平线燃起一整圈橙红色的暮光，银白色日冕在黑色月轮周围舒展开来。镜头从协和的腹部与右侧三角翼下方缓缓掠过，将人类制造的超音速飞行器与太阳最隐秘的光芒收进同一个画面。最后，钻石环重新点亮机身，协和驶向辽阔、宁静的金色天际。
 
-按 Jonah Marais《SLOW MOTION (CASTLE. Remix)》的 `104 BPM`、`F minor` 节奏、情绪弧线、慢镜头 Breakdown 与双 Drop 卡点结构，自主编排 1 分 45 秒（`105.0s`）全片。以纯离线、确定性的 Python/NumPy 合成与画面精准同步的 105.0 秒立体声电子电影配乐与航天音效。零外网下载、零版权素材依赖，保证 `bash render.sh` 离线盲测通过。
+按 Jonah Marais《SLOW MOTION (CASTLE. Remix)》的 `104 BPM`、`F minor` 节奏、情绪弧线、慢镜头 Breakdown 与双 Drop 卡点结构，自主编排 1 分 45 秒（`105.0s`）全片。以纯离线、确定性的 Python/NumPy 合成与画面精准同步的 105.0 秒立体声电子电影配乐与航天音效。零外网下载、零版权素材依赖，支持 `bash render.sh` 离线重建。
 
-画质优先，不限 token 与代码量。请充分投入建模、材质、灯光、大气、运镜、配乐、渲染测试与逐帧校验，直到成片在大银幕上也能够令人信服。
+原任务未限制 token 或代码量。画质优先，建模、材质、灯光、大气、运镜和配乐都要经得起大银幕放映。
 
 **前有夸父逐日，后有协和追日。人类曾飞得那么快，只为了让时间慢一点。**
 
-Carry that thought through every department of the film. Leave it unspoken.
+Express this idea through the images and sound alone.
 
 ---
 
 ## 1. The commission
 
-From an empty workspace, direct, build, score and finish **协和逐日**. **Fast × Slow.** Four turbojets burn ferociously to buy minutes of quiet. As the aircraft accelerates, the camera grows calmer. At the climax the machine hangs almost still while hundreds of metres of Earth pass beneath it every second. Make the purpose and achievement of this flight clear through machinery, geography, light and musical time.
+Build, score and finish **协和逐日**. **Fast × Slow.** Four turbojets burn ferociously to buy minutes of quiet. As the aircraft accelerates, the camera grows calmer. At the climax the machine hangs almost still while hundreds of metres of Earth pass beneath it every second. Make the purpose and achievement of this flight clear through machinery, geography, light and musical time.
 
-**Quality-first, unconstrained-tokens production.** Invest freely in code, geometry, optics, original sound, photographic realism, temporal stability and repeated refinement for the big screen.
+The abridged brief retains the original delivery targets and audiovisual requirements. The comparison had no token or code-size cap.
 
 | Property | Required result |
 |---|---|
@@ -234,7 +234,7 @@ Generate and assert these 48 kHz checkpoints.
 
 ## 5. Observable Action / Visible-Proof Table
 
-Expand this plan in `DESIGN.md` with actual control points, landmarks, screen positions, focus distances and review frames. Every action needs a visible beginning, process and result. Recompose any hidden mechanism.
+Specify control points, landmarks, image positions and focus distances. Every action needs a visible beginning, process and result. Recompose any hidden mechanism.
 
 ### 5.1 The locked twelve-shot storyboard
 
@@ -872,9 +872,9 @@ Inspect full waveform and spectrogram (`showwavespic`, `showspectrumpic` or NumP
 
 ## 14. Production architecture
 
-Before scene modules, lock units, axes, origin, clocks, cuts, landmarks, color, atmosphere, render policy, seeds, interfaces, tiers, naming, audits, shards and recovery in `CONVENTIONS.md`. Keep `DESIGN.md` current with visual direction, hardware, exclusions, shot ledger and inspection windows. One codebase and clock across tiers.
+Use the same coordinate system, clock, cuts, landmarks, colour settings, atmosphere, seeds and component interfaces across all quality tiers.
 
-Separate production, aircraft, world, shots, audio, review and assembly. Share scene, materials, state and landmarks by context. Build named assets once via direct data APIs. Batch static geometry and instance safe repeats. Leave moving components independent. Register pure functions such as
+Share scene, materials, state and landmarks by context. Build named assets once via direct data APIs. Batch static geometry and instance safe repeats. Leave moving components independent. Register pure functions such as
 
 ```python
 def local_pose(frame):
@@ -895,7 +895,7 @@ def optical_state(frame):
 
 Bake required key and shutter samples. Resolve imports from project root, dependencies relative, independent of UI, prior session and user preferences.
 
-## 15. Five-stage gated production workflow
+## 15. Render settings and quality checks
 
 | Tier | Resolution | Suggested samples | Purpose |
 |---|---|---:|---|
@@ -907,27 +907,21 @@ Bake required key and shutter samples. Resolve imports from project root, depend
 
 Vary sampling, tessellation and secondary detail only. Preserve cameras, identity, action, timing and exposure.
 
-### Stage 0 · Prove the pipeline
+### Motion and detail
 
-Check headless Blender 4.x, Python, NumPy, encoders, filters, probe and devices. Test coated warm white, metal and quartz spheres with an emissive glint. Verify AgX, GPU denoise, compositor and full-color PNG pixels. Run ≈60 frames through motion, hard cut, bright glint and darkness. Inspect shutter both sides. Reopen at arbitrary frame. Test stereo encode, container and loudness. Fix invalid output before proceeding.
+Check the headless Blender 4.x, Python and NumPy environment, available devices, encoders, filters and probe. Verify AgX, GPU denoising, compositing, RGB PNG output, shutter behavior across cuts, audio levels and stereo encoding. Frames should remain reproducible after reopening the scene at an arbitrary point.
 
-### Stage 1 · Layout
+Check each shot at its start, middle, end and key events. Watch for a readable opening pull, ogive silhouette, phase changes, cut direction, slowdown and totality. The crown frame, the synchronization at 60 seconds and the sustained ending should read with and without sound.
 
-Block the complete aircraft and mechanisms, interiors, ports, runway, clouds, Earth, shadow, eclipse and cameras. Render start/middle/end and subevents for every shot. Play full `board` animatic with preliminary pulse, harmony and impacts from score code, then muted. Check opening pull, ogive, phase changes, cut direction, mechanism readability, slowdown, shared crown frame, totality visibility, exact 60 s lock and sustained ending. Fix obstruction and staging now.
-
-### Stage 2 · Refine
-
-Preserve at least two serious rounds in separate directories. Compare identical frames side by side, `look` sheets of starts, middles, ends, cut neighbors and processes plus 1:1 `final` crops. Annotate review copies only. Inspect all §5 actions, particularly hinge overlap and slots, tip droop and six elevons, splitters and eyelids, tire contact and bays, every marking, port fasteners and optical alignment, dials and controls, brushed racks and cables, cloud coverage, horizon terrain, shadow shape, each contact and corona layer, dual rim and bounce, last lit view. Judge scale, depth, silhouette, contact, surface and color.
+Inspect all §5 actions at native resolution, especially hinge overlap and slots, tip droop, the six elevons, splitters and eyelids, tire contact and bays, markings, port fasteners and optical alignment, dials, controls, brushed racks and cables. Check the cloud coverage, terrain at the horizon, shadow shape, eclipse contacts, corona layers, rim lights, bounce light and final lit view.
 
 Render continuous final-asset excerpts through rotation, wipe, nose lock, cone, shadow entry, diamond, window and recovery. Use ≈2-second native clips for flicker and shutter. Screen full refined `preview` with finished arrangement and transitions at speed and run temporal tests.
 
-### Stage 3 · Independent blind pixel-only anti-CG review
+Check for floating contacts, repeating textures, unrealistic surfaces, missing geometry and camera occlusion. Judge wheel slip, shadow speed, shutter blur and motion from adjacent frames or clips. Preserve the aircraft silhouette and depth, the reheat cutoff, the approaching shadow and the structure of the eclipse.
 
-First show an independent reviewer unlabeled imagery and clips without source, explanations or expected answers. If unavailable, isolate a separate blind pass without implementation access and report the method honestly. Ask for identity, event order and evidence, first synthetic impression, floating contacts, repeated texture, plastic or black holes, wing recognition, reheat cutoff, approaching shadow, eclipse structure, aircraft depth, mechanical camera moves, hidden glitches and emotional completion. Judge wheel slip, crawl, motion, shadow speed and shutter from neighbors or clips.
+### Representative frames
 
-Log stable issue ID, frames, observation, certainty, severity, remedy, corrected evidence and status. Fix serious defects and repeat review.
-
-Benchmark **64 final-quality frames** across the film. Recommended set follows.
+These 64 frame numbers cover the sequence at final quality.
 
 ```text
 1, 80, 167, 168, 194, 222, 250, 333,
@@ -940,11 +934,9 @@ Benchmark **64 final-quality frames** across the film. Recommended set follows.
 2106, 2130, 2272, 2273, 2390, 2500, 2501, 2520
 ```
 
-Record startup/build, median and upper-tail frame time, peak memory, observable VRAM/utilization, denoise, compositor and integrity. Estimate cost by shot. Reopen and repeat shuffled frames. Compare state, pixels, camera, light, gear, phase and blur beyond hardware variance. Test sustained memory. After corrections freeze SHA-256 manifest of modules, clock, configuration, generated inputs and build identity with effective settings and version. Update on changes and rerender all affected frames.
+Reopen the scene and render selected frames out of order. Check camera, lighting, landing gear, phase, shutter and pixel consistency within hardware variation. Use a content hash to keep code, timing, settings and generated inputs consistent across render batches.
 
-### Stage 4 · Release
-
-Build, shard, synthesize all stems, audit every unfaded frame and inspect reports. Pass preflight before fade, encode and full decode. Plain `bash render.sh` runs production unattended, independent of development reviews, outside approval or UI.
+Run `bash render.sh` from the selected version directory. Validate all unfaded frames before the final fade, encoding and full decode.
 
 ## 16. Blender rendering
 
@@ -1172,7 +1164,7 @@ Open directly on flight preparation. No fade-in, historical prologue, boarding, 
 
 ## 20. Final acceptance
 
-Deliver complete local sources, executable `render.sh`, documentation, review and validation tools and verified `out/final.mp4`. In `README.md` explain commands, modules, GPU behavior, assumptions and reports. Document station refinements, celestial scale and time compression. Separate measurements from intentions. Require all gates and judge the result in motion for rhythm, material truth, optical restraint and emotional continuity.
+The target deliverable is `out/final.mp4`, rebuilt from local sources using `bash render.sh`. Verify the decoded file against the media requirements. Keep measured results separate from targets and explain assumptions about station geometry, celestial scale and time compression. Assess rhythm, material detail, optical restraint and continuity in motion.
 
 ### The final image to remember
 

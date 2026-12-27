@@ -1,4 +1,10 @@
-Create a single self-contained HTML file using three.js that renders a physically exact "what if" film: a quiet old-town street at night in a world where light travels at only 5 metres per second. Someone switches on a lamp, and we watch the light itself crawl through the scene. The light is the hero, and it must be correct.
+# Slow Light in a Rainy Alley
+
+## Creative brief · abridged for publication
+
+Create a self-contained Three.js film about a quiet old-town street at night where light travels at only 5 metres per second. Someone switches on a lamp, and we watch the light crawl through the scene. The light front is the main subject.
+
+The timing sketch below describes the original 20-second concept. Both comparison videos use the 45-second delivery specification and the same physical model.
 
 THE PHYSICS (non-negotiable)
 The speed of light is c = 5 m/s. Everything else (people, objects, the camera) moves slowly enough that only light travel time matters, so compute all delays from the camera's current position and ignore relativistic aberration and Doppler shift.
@@ -12,7 +18,7 @@ Moonlight and sky fill are steady and already arrived. They never change with th
 THE STREET
 A narrow cobbled lane after rain: wet stone setts with puddles, plastered and brick façades with shutters, wrought-iron balconies, laundry lines, flower boxes, and a café with tables and chairs and a large mirror behind the bar, seen through its window. Also a shop window full of glass bottles, an old street lamp, a bicycle leaning on a wall, a cat sitting on a wall, moths, ivy, gutters dripping slowly, and a church tower at the end of the lane.
 
-FILM (20 s, 30 fps, motion from the first frame)
+ORIGINAL TIMING SKETCH (20 s, 30 fps, motion from the first frame)
 The camera stands about 10 m from a third-floor window with a bare bulb. A figure in the window flips the switch at t = 0. The camera sees the figure by moonlight about 2 s late, so the hand on the switch and the bulb igniting appear together, at about 2 s.
 0–2 s: blue moonlit darkness, the camera drifting very slowly. Nothing seems to happen.
 2–9 s: the bulb ignites. The lit ellipsoid swells out of the window, down the wet façade and across the cobbles, revealing objects one by one. The glowing shell passes through the mist. The café mirror and the puddles light up later than the surfaces beside them.
@@ -31,21 +37,22 @@ Under the light front, add a soft, warm tonal swell that grows as the lit region
 
 ## 45s 1080p delivery requirements
 
-This section overrides **only** the conflicting delivery, duration, resolution, frame-rate, filename, CDN, and GPU/SwiftShader constraints from the original prompt above. **All creative, physical (`c = 5 m/s` lamp-camera focus ellipsoids, shadows arriving with light, mirrored-camera bounce-path reflections in puddles and the café bar mirror, glowing mid-air mist shell, switch-off darkness wave, steady moonlight, and `343 m/s` sound physics), street detail, visual look, and sound design requirements above remain mandatory.**
+The delivery settings below take precedence over the timing sketch. Preserve the lamp-camera ellipsoids, delayed shadows and reflections, glowing mist shell, switch-off wave, steady moonlight, street details and sound design. The speed of light remains `5 m/s` and the speed of sound `343 m/s`.
 
 ### Target Output & 45.0s Pacing
-- Build everything from scratch in the current (empty) working directory. You may organize the project cleanly across modular files (e.g. scene HTML/JS + headless Chromium render driver + audio generator + `render.sh`) rather than a single monolithic HTML file, while exposing a deterministic stateless `window.renderAt(t)` frame renderer.
-- **Primary deliverable (overrides `20 s, 30 fps`, `1080×1080`, and `slow-light*.mp4`)**: an executable `bash render.sh` at repository root that deterministically produces **`out/final.mp4`** at **`1920×1080` (1080p), `24 fps`, `45.0s` (`1,080 frames`)**, H.264 High (`libx264`, `yuv420p`, BT.709 color metadata, CRF `<= 18`, `-movflags +faststart`) with synced stereo AAC audio (`44.1 kHz` or `48 kHz`, `192k`) and no text or UI in frame.
+- Use a deterministic, stateless `window.renderAt(t)` renderer. The scene, Chromium driver, audio generator and render script may be separate modules.
+- Run `bash render.sh` from the selected version directory to produce **`out/final.mp4`** at **`1920×1080` (1080p), `24 fps`, `45.0s` (`1,080 frames`)**, H.264 High (`libx264`, `yuv420p`, BT.709 color metadata, CRF `<= 18`, `-movflags +faststart`) with synced stereo AAC audio (`44.1 kHz` or `48 kHz`, `192k`) and no text or UI in frame.
 - **45.0s narrative pacing**: Pace the original four film phases smoothly across the full **45.0s** (`1,080 frames`) while keeping `c = 5 m/s` physically exact so all **nine 5-second segments** (`0–5s`, `5–10s`, …, `40–45s`) deliver rich, distinct visual progression and continuous visible motion across **`2.5s–43.75s`**:
   - Keep the opening moonlit street well-exposed and readable (cool silver-blue moonlight across wet cobbles, puddles, façades, drifting mist, cat, moths, dripping gutters, and the third-floor window silhouette) with continuous gentle camera drift from frame 0, so early frames (`2.5s` / `3.75s`) are never pitch-black or static; let the bare bulb ignite after its exact `|lamp→camera| / c` delay and send the growing ellipsoid across the mist, wet façade, cobbles, bottle shop, ivy, café bar mirror, and delayed puddles; stagger the old street lamp and neon café sign through the middle of the film so their glowing fronts visibly cross and overlap during the slow crane-up; and let the switch-off darkness ellipsoid chase the light out of the lane with distant puddle reflections lingering last before fading to black **only over the final `~0.6s` (`44.4s–45.0s`)**.
 - **Audio continuity**: Generate reproducible (seeded) stereo audio (`44.1 kHz` or `48 kHz` WAV muxed as stereo AAC into `out/final.mp4`) derived from the exact same event timing code and real sound speed (`343 m/s` vs `5 m/s` light). Target approximately `−16 LUFS` integrated loudness, true peak `<= −1 dBTP`, `< 1%` clipping, and maintain continuous non-silent acoustic presence (`> −54 dBFS` RMS) across **every 5-second window** of the 45.0s film, fading to silence only over the final `~0.6s`.
 
-### Quality-First Craft & Production QA (Unconstrained Tokens)
-- **Quality-first, zero code-size or token limits**: There are no line-count, file-count, or token-count caps. Prioritize cinema-grade visual fidelity, exact ellipsoidal light-travel optics, wet-street materials and specular depth, rich architectural and street-prop storytelling, atmospheric cinematography, and nuanced sound design.
-- **Production workflow & automated QA (modeled on `tide-film` & `hk-1945-2026`)**:
-  - **Shared conventions & stateless evaluation**: Lock shared world coordinates, global frame clock (`t = f / 24.0`), fixed random seeds, and strictly **stateless per-frame evaluation** (`renderAt(t)` depends only on `t` and read-only precomputed simulation caches, never wall-clock time or render order) so parallel shards and re-renders are bit-identical.
-  - **Gated preview → lookdev → final iteration**: Verify the pipeline on a quick proof-of-life render, then iterate on fast low-resolution and/or sparse-frame contact-sheet previews spanning all 9 five-second segments (plus 1:1 close-up crops on key fronts, reflections, and dark-tone dithering) before launching the full `1,080`-frame `1920×1080` render. Critique harshly: verify the light front is a true lamp-and-camera focus ellipsoid (not a flat scan-line), reflections/shadows/switch-off delays obey `c = 5 m/s`, and eliminate flat lighting, z-fighting, holes, aliasing, flicker, floating objects, or dead static areas.
-  - **Automated preflight & visual review**: Verify `out/final.mp4` with `ffprobe` (exact `1920×1080`, `24 fps`, `45.0s` / `1,080` frames, `h264`/`yuv420p`, stereo AAC) and an automated preflight script rejecting black/blank frames (`mean luma < 2.5`), exact-duplicate frozen frames, abrupt single-frame flicker/pops, or silent 5-second audio windows (`<= −54 dBFS`) / clipping (`ffmpeg ebur128`). Extract and visually inspect keyframes from across the entire 45.0s timeline (start, every 5-second segment, and end) before finishing.
+### Visual and technical checks
+
+The brief set no token, file-count or code-size cap. Preserve wet stone reflections, atmospheric depth, readable street details and synchronized sound.
+
+- Use shared coordinates, fixed random seeds and `t = f / 24.0`. The renderer must depend only on time and read-only precomputed data. Render order and wall-clock time must not change pixels.
+- Check all nine five-second segments, including the opening and ending. At native resolution, inspect light fronts, reflections and dark gradients. The front must follow the lamp-camera ellipsoid. Reflections, shadows and switch-off delays must respect `c = 5 m/s`. Avoid flat lighting, depth conflicts, holes, aliasing, flicker, floating objects and static areas.
+- Verify `out/final.mp4` with `ffprobe` against the output specification. Reject blank frames with mean luma below 2.5, exact duplicates, single-frame brightness jumps, silent five-second windows at or below −54 dBFS and clipped audio. Use `ffmpeg ebur128` for audio checks.
 
 ### Offline rendering
 

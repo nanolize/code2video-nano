@@ -6,9 +6,9 @@ ModernGL + GLSL
 
 ## Nano Skills results
 
-### Variant A · GPT-6.3 Astra (xhigh)
+### Variant A · GPT-6.3 Astra
 
-Both runs used the same brief. Figures come from the [showcase comparison](https://nanolize.github.io/nanolize-code2video-page/#abyssal-bloom-astra).
+[View the comparison and model settings](https://nanolize.github.io/nanolize-code2video-page/#abyssal-bloom-astra).
 
 | Metric | Baseline | With Nano Skills | Reduction |
 |---|---:|---:|---:|
@@ -16,9 +16,9 @@ Both runs used the same brief. Figures come from the [showcase comparison](https
 | Session tokens | 2,175,854 | 390,498 | 82.05% |
 | Cost (USD) | $2.32 (estimated) | $0.91 (estimated) | 60.66% |
 
-### Variant B · Claude Fable 5.2 (xhigh)
+### Variant B · Claude Fable 5.2
 
-Both runs used the same brief. Figures come from the [showcase comparison](https://nanolize.github.io/nanolize-code2video-page/#abyssal-bloom-fable).
+[View the comparison and model settings](https://nanolize.github.io/nanolize-code2video-page/#abyssal-bloom-fable).
 
 | Metric | Baseline | With Nano Skills | Reduction |
 |---|---:|---:|---:|
