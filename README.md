@@ -17,6 +17,17 @@ bash render.sh
 
 Use `with-skill/` to render the Nano Skills version. Make FFmpeg, FFprobe, and Python available on `PATH` as needed. Depending on the renderer, you may also need a GPU with EGL support, Blender, or Node.js and Chromium. Scripts that use `PY`, `BLENDER`, `NODE_PATH`, `THREE_DIR`, or `CHROMIUM_EXEC` accept local tool or package paths through those variables. On a compute cluster, run the script within your own allocation.
 
+### On macOS
+
+The render scripts target Linux with an NVIDIA GPU. On a Mac, start any version from the repository root with `render-macos.sh`.
+
+```bash
+brew install ffmpeg node libomp cairo
+bash render-macos.sh lantern-pavilion/with-skill
+```
+
+The script renders an adapted copy with Metal and leaves the published sources untouched. The first run downloads Python packages, three.js and fonts to `~/Library/Caches/code2video-nano`. Three.js projects need Google Chrome or Chromium. Blender projects need Blender 4.5 LTS. Alpine River Flyover needs OpenGL 4.3, which macOS does not provide.
+
 ## Comparison scope
 
 The public briefs are edited for readability. Longer briefs condense production instructions and retain creative direction, timing, media specifications and quality criteria. They describe targets. The release passed static source checks, and full renders were not independently verified for this release.
